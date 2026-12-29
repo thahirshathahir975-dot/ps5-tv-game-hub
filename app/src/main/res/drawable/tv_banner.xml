@@ -1,0 +1,58 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Deep obsidian to PS5 midnight blue gradient backdrop -->
+    <path android:pathData="M0,0h320v180h-320z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="320"
+                android:endY="180"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#050810" android:offset="0" />
+                <item android:color="#0B1F4B" android:offset="0.55" />
+                <item android:color="#0055B3" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle luminous arc sweeping across banner -->
+    <path
+        android:fillAlpha="0.22"
+        android:fillColor="#3BA3FF"
+        android:pathData="M-20,145 Q120,40 340,120 L340,185 L-20,185 Z" />
+    <path
+        android:fillAlpha="0.12"
+        android:fillColor="#FFFFFF"
+        android:pathData="M40,180 Q180,65 340,135 L340,180 Z" />
+
+    <!-- Minimal PlayStation-style geometric controller glyph -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M114,52 L206,52 C226,52 242,68 242,88 L242,102 C242,118 232,128 220,128 C210,128 202,121 196,113 L188,104 L132,104 L124,113 C118,121 110,128 100,128 C88,128 78,118 78,102 L78,88 C78,68 94,52 114,52 Z" />
+
+    <!-- Left D-Pad cutout -->
+    <path
+        android:fillColor="#0B1F4B"
+        android:pathData="M107,69 L115,69 L115,77 L123,77 L123,85 L115,85 L115,93 L107,93 L107,85 L99,85 L99,77 L107,77 Z" />
+
+    <!-- Right action dots cutout -->
+    <path
+        android:fillColor="#0070D1"
+        android:pathData="M209,67 a5,5 0 1,0 0.01,0 Z M221,79 a5,5 0 1,0 0.01,0 Z M209,91 a5,5 0 1,0 0.01,0 Z M197,79 a5,5 0 1,0 0.01,0 Z" />
+
+    <!-- Center lightbar accent -->
+    <path
+        android:fillColor="#3BA3FF"
+        android:pathData="M146,66 L174,66 C176,66 177,67 177,69 C177,71 176,72 174,72 L146,72 C144,72 143,71 143,69 C143,67 144,66 146,66 Z" />
+
+    <!-- Hub bar underline -->
+    <path
+        android:fillColor="#F5F7FA"
+        android:pathData="M112,144 L208,144 C210,144 211,145.5 211,147 C211,148.5 210,150 208,150 L112,150 C110,150 109,148.5 109,147 C109,145.5 110,144 112,144 Z" />
+</vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PS5 TV Game Hub</string>
+    <string name="accessibility_service_label">PS5 TV Gamepad-to-Touch Mapper</string>
+    <string name="accessibility_service_description">Translates Bluetooth and USB gamepad inputs into virtual touch taps and joystick drags for sideloaded mobile games on Android TV. Only dispatches gestures when a game with an active mapping profile is in the foreground.</string>
+</resources>
