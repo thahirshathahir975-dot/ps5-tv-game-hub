@@ -39,7 +39,9 @@ class TouchOverlayEditorManager(
     private val context: Context,
     private val preferencesRepository: PreferencesRepository
 ) {
-    private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val windowManager: WindowManager? by lazy {
+        runCatching { context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager }.getOrNull()
+    }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private var rootOverlay: FrameLayout? = null
@@ -136,8 +138,9 @@ class TouchOverlayEditorManager(
             PixelFormat.TRANSLUCENT
         )
 
+        val wm = windowManager ?: return false
         val added = runCatching {
-            windowManager.addView(root, params)
+            wm.addView(root, params)
             root.requestFocus()
             rootOverlay = root
             _isShowing.value = true
@@ -154,7 +157,7 @@ class TouchOverlayEditorManager(
         canvasView = null
         statusText = null
         _isShowing.value = false
-        runCatching { windowManager.removeView(view) }
+        runCatching { windowManager?.removeView(view) }
     }
 
     private fun buildToolbar(gameLabel: String): LinearLayout {

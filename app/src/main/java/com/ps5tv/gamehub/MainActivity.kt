@@ -53,14 +53,16 @@ class MainActivity : ComponentActivity() {
             addAction(Intent.ACTION_PACKAGE_REPLACED)
             addDataScheme("package")
         }
-        ContextCompat.registerReceiver(
-            this,
-            packageChangeReceiver,
-            pkgFilter,
-            ContextCompat.RECEIVER_EXPORTED
-        )
+        runCatching {
+            ContextCompat.registerReceiver(
+                this,
+                packageChangeReceiver,
+                pkgFilter,
+                ContextCompat.RECEIVER_EXPORTED
+            )
+        }
 
-        app.gamepadInputRouter.start()
+        runCatching { app.gamepadInputRouter.start() }
         observeOneShotEvents()
 
         setContent {

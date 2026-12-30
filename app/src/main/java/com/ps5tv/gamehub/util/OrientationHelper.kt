@@ -22,7 +22,9 @@ data class OrientationApplyResult(
  */
 class OrientationHelper(private val context: Context) {
 
-    private val windowManager = context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
+    private val windowManager: WindowManager? by lazy {
+        runCatching { context.getSystemService(Context.WINDOW_SERVICE) as? WindowManager }.getOrNull()
+    }
     private var anchorView: View? = null
 
     fun applyForLaunch(mode: OrientationMode, gameLabel: String): OrientationApplyResult {
@@ -76,11 +78,12 @@ class OrientationHelper(private val context: Context) {
     fun clearOverlay() {
         val view = anchorView ?: return
         anchorView = null
-        runCatching { windowManager.removeView(view) }
+        runCatching { windowManager?.removeView(view) }
     }
 
     private fun attachLandscapeAnchor(): Boolean {
         clearOverlay()
+        val wm = windowManager ?: return false
         return runCatching {
             val view = View(context)
             val layoutType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -102,7 +105,7 @@ class OrientationHelper(private val context: Context) {
                 screenOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             }
 
-            windowManager.addView(view, params)
+            wm.addView(view, params)
             anchorView = view
             true
         }.getOrDefault(false)

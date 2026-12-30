@@ -69,7 +69,6 @@ dependencies {
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.material.icons.extended)
 
-    implementation(libs.androidx.tv.foundation)
     implementation(libs.androidx.tv.material)
 
     implementation(libs.androidx.datastore.preferences)
